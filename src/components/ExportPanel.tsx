@@ -71,7 +71,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.title}
                 onChange={(e) => update('title', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
 
@@ -81,7 +81,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.organization}
                 onChange={(e) => update('organization', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
 
@@ -91,7 +91,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.author}
                 onChange={(e) => update('author', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
 
@@ -101,7 +101,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.academicYear}
                 onChange={(e) => update('academicYear', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
 
@@ -111,7 +111,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.duration}
                 onChange={(e) => update('duration', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
 
@@ -121,7 +121,7 @@ export function ExportPanel({
                 type="text"
                 value={meta.targetAudience}
                 onChange={(e) => update('targetAudience', e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-200 bg-[#F8FBFE] px-3.5 py-2.5 text-base text-navy-900 outline-none transition-colors focus:border-azure-600 focus:bg-white focus:ring-2 focus:ring-sky-200/70 sm:text-sm"
               />
             </label>
           </div>

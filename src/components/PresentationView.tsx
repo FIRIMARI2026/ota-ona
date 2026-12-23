@@ -81,20 +81,20 @@ export function PresentationView({
     switch (slideId) {
       case 1:
         return (
-          <div className="grid h-full grid-cols-1 items-stretch gap-6 bg-gradient-to-br from-[#0F2942] via-[#133252] to-[#1E3A8A] p-6 text-white sm:p-8 lg:grid-cols-12 lg:p-10">
+          <div className="grid h-full grid-cols-1 items-stretch gap-5 bg-gradient-to-br from-[#0F2942] via-[#133252] to-[#1E3A8A] p-5 text-white sm:gap-6 sm:p-8 lg:grid-cols-12 lg:p-10">
             <div className="flex flex-col justify-between lg:col-span-6">
               <div>
                 <p className="text-xs font-medium tracking-wide text-sky-300">
                   Loyiha taqdimoti · 8 slayd
                 </p>
-                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
+                <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-[2.6rem]">
                   {meta.title}
                 </h2>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-sky-100/90 sm:text-base">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-sky-100/90 sm:mt-4 sm:text-base">
                   {meta.subtitle}
                 </p>
               </div>
-              <div className="mt-8 border-t border-sky-300/25 pt-4 text-xs text-sky-200 sm:text-sm">
+              <div className="mt-6 border-t border-sky-300/25 pt-3.5 text-xs text-sky-200 sm:mt-8 sm:pt-4 sm:text-sm">
                 <p className="font-medium text-white">{meta.organization}</p>
                 <p className="mt-1">
                   {meta.author} · {meta.duration} · {meta.academicYear}
@@ -113,7 +113,7 @@ export function PresentationView({
 
       case 2:
         return (
-          <div className="grid h-full grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12">
+          <div className="grid h-full grid-cols-1 gap-4 p-4 sm:gap-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
                 <table className="w-full border-collapse text-left text-xs sm:text-sm">
@@ -121,14 +121,16 @@ export function PresentationView({
                     {passportFields.slice(0, 8).map((field, idx) => (
                       <tr
                         key={field.label}
-                        className={`border-b border-slate-100 last:border-b-0 ${
+                        className={`flex flex-col border-b border-slate-100 last:border-b-0 sm:table-row ${
                           idx % 2 === 0 ? 'bg-sky-50/45' : 'bg-white'
                         }`}
                       >
-                        <th className="w-2/5 px-3.5 py-2.5 font-semibold text-navy-900">
+                        <th className="px-3.5 pb-0.5 pt-2.5 font-semibold text-navy-900 sm:w-2/5 sm:py-2.5">
                           {field.label}
                         </th>
-                        <td className="px-3.5 py-2.5 text-slate-700">{field.value}</td>
+                        <td className="px-3.5 pb-2.5 pt-0.5 text-slate-700 sm:py-2.5">
+                          {field.value}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -152,19 +154,19 @@ export function PresentationView({
 
       case 3:
         return (
-          <div className="grid h-full grid-cols-1 items-start gap-6 p-6 sm:p-8 lg:grid-cols-12">
-            <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className="grid h-full grid-cols-1 items-start gap-4 p-4 sm:gap-6 sm:p-8 lg:grid-cols-12">
+            <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-5">
               <VisualFrame visualKey="relevance" aspectClassName="aspect-[16/9]" />
               <p className="text-sm leading-relaxed text-slate-700">
                 Amaliyotda maktab va oila aloqasi ko‘pincha muammo yuzaga kelgandagina boshlanadi.
                 Maqsadimiz — kechikuvchi e’lonlardan uzluksiz va tizimli hamkorlikka o‘tish.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-3 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-2.5 sm:gap-3 lg:col-span-7">
               {RELEVANCE_POINTS.map((pt) => (
                 <div
                   key={pt.code}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-3"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-3 sm:px-4"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-sm font-semibold text-navy-900">
@@ -184,14 +186,14 @@ export function PresentationView({
 
       case 4:
         return (
-          <div className="flex h-full flex-col gap-5 p-6 sm:p-8">
-            <div className="rounded-lg border border-sky-200 bg-sky-50/80 px-5 py-3.5">
+          <div className="flex h-full flex-col gap-4 p-4 sm:gap-5 sm:p-8">
+            <div className="rounded-lg border border-sky-200 bg-sky-50/80 px-4 py-3 sm:px-5 sm:py-3.5">
               <p className="text-xs font-semibold text-azure-600">Bosh maqsad</p>
               <p className="mt-1 text-sm font-medium leading-relaxed text-navy-900 sm:text-[15px]">
                 {MAIN_GOAL}
               </p>
             </div>
-            <div className="grid flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="grid flex-1 grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12">
               <div className="divide-y divide-slate-200/80 lg:col-span-7">
                 {GOAL_TASKS.map((t) => (
                   <div key={t.number} className="grid grid-cols-[2rem_1fr] gap-2 py-2.5 first:pt-0">
@@ -214,11 +216,11 @@ export function PresentationView({
 
       case 5:
         return (
-          <div className="flex h-full flex-col justify-between gap-4 p-6 sm:p-8">
+          <div className="flex h-full flex-col justify-between gap-4 p-4 sm:p-8">
             <div className="mx-auto w-full max-w-2xl">
-              <VisualFrame visualKey="mechanism" aspectClassName="aspect-[16/6]" />
+              <VisualFrame visualKey="mechanism" aspectClassName="aspect-[16/9] sm:aspect-[16/6]" />
             </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
               {MECHANISM_STAGES.map((stage, idx) => (
                 <div
                   key={stage.stageNumber}
@@ -257,8 +259,38 @@ export function PresentationView({
 
       case 6:
         return (
-          <div className="grid h-full grid-cols-1 items-start gap-5 p-6 sm:p-8 lg:grid-cols-12">
-            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white lg:col-span-8">
+          <div className="grid h-full grid-cols-1 items-start gap-4 p-4 sm:gap-5 sm:p-8 lg:grid-cols-12">
+            {/* Mobile KPI Cards */}
+            <div className="grid grid-cols-1 gap-2.5 md:hidden">
+              {KPI_ROWS.map((row) => (
+                <div
+                  key={row.indicator}
+                  className="rounded-lg border border-slate-200 bg-white p-3.5"
+                >
+                  <p className="text-sm font-semibold leading-snug text-navy-900">
+                    {row.indicator}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                    <span className="text-slate-500">
+                      Boshlang‘ich:{' '}
+                      <strong className="font-mono text-slate-700 tabular-nums">
+                        {row.baseline}
+                      </strong>
+                    </span>
+                    <span className="text-slate-500">
+                      Maqsad:{' '}
+                      <strong className="font-mono text-azure-600 tabular-nums">{row.target}</strong>
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] text-slate-500">
+                    {row.frequency} · {row.owner}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop KPI Table */}
+            <div className="hidden overflow-x-auto rounded-lg border border-slate-200 bg-white md:block lg:col-span-8">
               <table className="w-full min-w-[520px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="bg-royal-800 text-white">
@@ -286,7 +318,7 @@ export function PresentationView({
                 </tbody>
               </table>
             </div>
-            <div className="flex flex-col gap-4 lg:col-span-4">
+            <div className="flex flex-col gap-3.5 lg:col-span-4">
               <VisualFrame visualKey="kpi" aspectClassName="aspect-[16/10]" />
               <div className="rounded-lg border border-sky-200 bg-sky-50/60 p-4 text-xs leading-relaxed text-slate-700">
                 <p className="font-semibold text-navy-900">Monitoring tamoyili</p>
@@ -301,22 +333,49 @@ export function PresentationView({
 
       case 7:
         return (
-          <div className="flex h-full flex-col gap-4 p-6 sm:p-8">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="flex h-full flex-col gap-4 p-4 sm:p-8">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {EXPECTED_OUTCOMES.map((o) => (
                 <div
                   key={o.label}
-                  className="rounded-lg border border-sky-200/90 bg-sky-50/60 px-3.5 py-2.5 text-center"
+                  className="rounded-lg border border-sky-200/90 bg-sky-50/60 px-3 py-2.5 text-center"
                 >
-                  <p className="font-mono text-lg font-bold text-royal-800 tabular-nums sm:text-xl">
+                  <p className="font-mono text-base font-bold text-royal-800 tabular-nums sm:text-xl">
                     {o.value}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-700">{o.label}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-700 sm:text-xs">{o.label}</p>
                 </div>
               ))}
             </div>
-            <div className="grid flex-1 grid-cols-1 items-start gap-5 lg:grid-cols-12">
-              <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white lg:col-span-7">
+            <div className="grid flex-1 grid-cols-1 items-start gap-4 sm:gap-5 lg:grid-cols-12">
+              {/* Mobile Risk Cards */}
+              <div className="grid grid-cols-1 gap-2.5 md:hidden">
+                {RISK_ITEMS.map((r) => (
+                  <div
+                    key={r.risk}
+                    className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-navy-900">{r.risk}</p>
+                      <span
+                        className={`shrink-0 font-semibold ${
+                          r.level === 'Yuqori'
+                            ? 'text-amber-700'
+                            : r.level === 'O‘rta'
+                            ? 'text-azure-600'
+                            : 'text-teal-700'
+                        }`}
+                      >
+                        {r.level}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 leading-relaxed text-slate-600">{r.mitigation}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Risk Table */}
+              <div className="hidden overflow-x-auto rounded-lg border border-slate-200 bg-white md:block lg:col-span-7">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="bg-navy-900 text-white">
@@ -357,11 +416,11 @@ export function PresentationView({
 
       case 8:
         return (
-          <div className="flex h-full flex-col justify-between gap-4 p-6 sm:p-8">
+          <div className="flex h-full flex-col justify-between gap-4 p-4 sm:p-8">
             <div className="mx-auto w-full max-w-2xl">
-              <VisualFrame visualKey="roadmap" aspectClassName="aspect-[16/6]" />
+              <VisualFrame visualKey="roadmap" aspectClassName="aspect-[16/9] sm:aspect-[16/6]" />
             </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
               {ROADMAP_PHASES.map((phase, idx) => (
                 <div
                   key={phase.month}
@@ -380,7 +439,7 @@ export function PresentationView({
                       {phase.month}
                     </p>
                     <h3 className="mt-0.5 text-sm font-bold text-navy-900">{phase.title}</h3>
-                    <ul className="mt-2 space-y-1.5 text-[11.5px] leading-snug text-slate-600">
+                    <ul className="mt-2 space-y-1.5 text-xs leading-snug text-slate-600 sm:text-[11.5px]">
                       {phase.milestones.map((ms) => (
                         <li key={ms} className="flex gap-1.5">
                           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sky-500" />
@@ -406,38 +465,42 @@ export function PresentationView({
   return (
     <section aria-label="8 slaydli taqdimot" className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-sm text-slate-600">
-          <span className="font-mono font-semibold text-navy-900 tabular-nums">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5 text-sm text-slate-600">
+          <span className="font-mono font-semibold text-navy-900 tabular-nums whitespace-nowrap">
             {activeSlide.code}
           </span>
           <span aria-hidden="true">·</span>
-          <span className="font-medium text-navy-900">{activeSlide.title}</span>
+          <span className="truncate font-medium text-navy-900">{activeSlide.title}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
           <button
             type="button"
             onClick={() => setShowNotes((prev) => !prev)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-navy-900 whitespace-nowrap sm:min-h-[38px] sm:px-3 cursor-pointer"
           >
-            <MessageSquareText className="h-3.5 w-3.5" />
-            {showNotes ? 'Izohni yashirish' : 'Ma’ruzachi izohi'}
+            <MessageSquareText className="h-3.5 w-3.5 shrink-0" />
+            <span className="sm:hidden">{showNotes ? 'Yashirish' : 'Izoh'}</span>
+            <span className="hidden sm:inline">
+              {showNotes ? 'Izohni yashirish' : 'Ma’ruzachi izohi'}
+            </span>
           </button>
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-navy-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-navy-900 whitespace-nowrap sm:min-h-[38px] sm:px-3 cursor-pointer"
           >
             {isFullscreen ? (
               <>
-                <Minimize2 className="h-3.5 w-3.5" />
-                Chiqish
+                <Minimize2 className="h-3.5 w-3.5 shrink-0" />
+                <span>Chiqish</span>
               </>
             ) : (
               <>
-                <Maximize2 className="h-3.5 w-3.5" />
-                To‘liq ekran
+                <Maximize2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="sm:hidden">Ekran</span>
+                <span className="hidden sm:inline">To‘liq ekran</span>
               </>
             )}
           </button>
@@ -445,10 +508,13 @@ export function PresentationView({
             type="button"
             onClick={onExportPptx}
             disabled={exportingPptx}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-royal-800 px-3.5 text-xs font-medium text-white transition-colors hover:bg-navy-900 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-royal-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-navy-900 disabled:opacity-60 whitespace-nowrap sm:min-h-[38px] sm:px-3.5 cursor-pointer"
           >
-            <FileDown className="h-3.5 w-3.5" />
-            {exportingPptx ? 'Tayyorlanmoqda…' : 'PPTX yuklash'}
+            <FileDown className="h-3.5 w-3.5 shrink-0" />
+            <span className="sm:hidden">{exportingPptx ? 'Kutib…' : 'PPTX'}</span>
+            <span className="hidden sm:inline">
+              {exportingPptx ? 'Tayyorlanmoqda…' : 'PPTX yuklash'}
+            </span>
           </button>
         </div>
       </div>
@@ -467,24 +533,24 @@ export function PresentationView({
         >
           {/* Slide Header (hidden on cover slide 1) */}
           {activeSlide.id !== 1 && (
-            <div className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 sm:px-8">
-              <div>
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-8 sm:py-4">
+              <div className="min-w-0">
                 <p className="text-xs font-semibold text-azure-600">{activeSlide.kicker}</p>
-                <h2 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+                <h2 className="truncate text-lg font-bold tracking-tight text-navy-900 sm:text-2xl">
                   {activeSlide.title}
                 </h2>
               </div>
-              <span className="font-mono text-xs font-medium text-slate-500 tabular-nums whitespace-nowrap">
+              <span className="font-mono text-xs font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0">
                 {activeSlide.code}
               </span>
             </div>
           )}
 
           {/* Slide Canvas */}
-          <div className="min-h-[470px] flex-1 lg:min-h-[520px]">{renderSlideBody(activeSlide.id)}</div>
+          <div className="flex-1 lg:min-h-[520px]">{renderSlideBody(activeSlide.id)}</div>
 
           {/* Slide Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-2.5 sm:px-6">
+          <div className="flex items-center justify-between border-t border-slate-200 bg-white px-3 py-2.5 sm:px-6">
             <span className="hidden text-xs text-slate-500 sm:inline">
               {meta.title} · {meta.academicYear}
             </span>
@@ -493,7 +559,7 @@ export function PresentationView({
                 type="button"
                 onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
                 disabled={activeIndex === 0}
-                className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-navy-900 transition-colors hover:bg-sky-50 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-navy-900 transition-colors hover:bg-sky-50 disabled:opacity-40 whitespace-nowrap sm:min-h-[38px] sm:px-3 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Oldingi
@@ -505,7 +571,7 @@ export function PresentationView({
                 type="button"
                 onClick={() => setActiveIndex((prev) => Math.min(SLIDES.length - 1, prev + 1))}
                 disabled={activeIndex === SLIDES.length - 1}
-                className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-azure-600 px-3 text-xs font-medium text-white transition-colors hover:bg-royal-800 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-azure-600 px-3.5 text-xs font-medium text-white transition-colors hover:bg-royal-800 disabled:opacity-40 whitespace-nowrap sm:min-h-[38px] sm:px-3 cursor-pointer"
               >
                 Keyingi
                 <ChevronRight className="h-4 w-4" />

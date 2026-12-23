@@ -65,11 +65,28 @@ export function DocumentView({
         </div>
       </aside>
 
+      {/* Mobile Horizontal Chapter Jumper */}
+      <nav
+        aria-label="Bo‘limlarga tezkor o‘tish"
+        className="thin-scroll flex gap-2 overflow-x-auto pb-1 lg:hidden"
+      >
+        {PROJECT_SECTIONS.map((sec) => (
+          <a
+            key={sec.id}
+            href={`#${sec.id}`}
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 whitespace-nowrap hover:border-sky-300 hover:text-navy-900"
+          >
+            <span className="font-mono text-azure-600 tabular-nums">{sec.number}.</span>
+            <span>{sec.label}</span>
+          </a>
+        ))}
+      </nav>
+
       {/* Main Long-Form Editorial Document */}
-      <article className="space-y-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 lg:col-span-9">
+      <article className="space-y-8 rounded-2xl border border-slate-200 bg-white p-4 sm:space-y-10 sm:p-8 lg:col-span-9 lg:p-10">
         {/* Document Header / Cover Summary */}
-        <header className="border-b border-slate-200 pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <header className="border-b border-slate-200 pb-6 sm:pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-semibold text-azure-600">
               Loyiha ishi · {meta.academicYear}
             </p>
@@ -77,14 +94,14 @@ export function DocumentView({
               type="button"
               onClick={onExportDocx}
               disabled={exportingDocx}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-royal-800 px-3.5 text-xs font-medium text-white transition-colors hover:bg-navy-900 disabled:opacity-60 whitespace-nowrap lg:hidden cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-royal-800 px-3.5 text-xs font-medium text-white transition-colors hover:bg-navy-900 disabled:opacity-60 whitespace-nowrap lg:hidden cursor-pointer"
             >
               <FileDown className="h-3.5 w-3.5" />
               {exportingDocx ? 'Tayyorlanmoqda…' : 'DOCX yuklash'}
             </button>
           </div>
 
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy-900 sm:text-4xl">
             {meta.title}
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-slate-600">
@@ -110,7 +127,7 @@ export function DocumentView({
 
           <div className="overflow-hidden rounded-xl border border-slate-200">
             <table className="w-full border-collapse text-left text-sm">
-              <thead>
+              <thead className="hidden sm:table-header-group">
                 <tr className="bg-royal-800 text-white">
                   <th className="w-1/3 px-4 py-3 font-semibold">Ko‘rsatkich</th>
                   <th className="px-4 py-3 font-semibold">Mazmuni</th>
@@ -118,11 +135,18 @@ export function DocumentView({
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {passportFields.map((field, idx) => (
-                  <tr key={field.label} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
-                    <th className="px-4 py-3 align-top font-semibold text-navy-900">
+                  <tr
+                    key={field.label}
+                    className={`flex flex-col sm:table-row ${
+                      idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'
+                    }`}
+                  >
+                    <th className="px-4 pb-0.5 pt-3 align-top text-xs font-semibold text-navy-900 sm:py-3 sm:text-sm">
                       {field.label}
                     </th>
-                    <td className="px-4 py-3 text-slate-700">{field.value}</td>
+                    <td className="px-4 pb-3 pt-0.5 text-sm text-slate-700 sm:py-3">
+                      {field.value}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -174,7 +198,24 @@ export function DocumentView({
 
           <VisualFrame visualKey="goals" showCaption />
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          {/* Mobile Goal Cards */}
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {GOAL_TASKS.map((task) => (
+              <div key={task.number} className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="font-mono text-xs font-semibold text-azure-600 tabular-nums">
+                  {task.number}
+                </p>
+                <h4 className="mt-1 text-sm font-bold text-navy-900">{task.title}</h4>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{task.detail}</p>
+                <p className="mt-2 border-t border-slate-100 pt-2 text-xs font-medium text-royal-800">
+                  {task.deliverable}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Goal Table */}
+          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-royal-800 text-white">
@@ -263,7 +304,35 @@ export function DocumentView({
 
           <VisualFrame visualKey="kpi" showCaption />
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          {/* Mobile KPI Cards */}
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {KPI_ROWS.map((row) => (
+              <div key={row.indicator} className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-sm font-semibold leading-snug text-navy-900">{row.indicator}</p>
+                <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-xs">
+                  <span className="text-slate-500">
+                    Boshlang‘ich:{' '}
+                    <strong className="font-mono text-slate-700 tabular-nums">
+                      {row.baseline}
+                    </strong>
+                  </span>
+                  <span className="text-slate-500">
+                    Maqsad:{' '}
+                    <strong className="font-mono text-azure-600 tabular-nums">{row.target}</strong>
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-slate-600">
+                  {row.frequency} · {row.owner}
+                </p>
+                <p className="mt-1.5 border-t border-slate-100 pt-1.5 text-[11px] text-slate-500">
+                  {row.formula}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop KPI Table */}
+          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-royal-800 text-white">
@@ -321,7 +390,39 @@ export function DocumentView({
 
           <VisualFrame visualKey="risks" showCaption />
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          {/* Mobile Risk Cards */}
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {RISK_ITEMS.map((item) => (
+              <div key={item.risk} className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm font-semibold text-navy-900">{item.risk}</p>
+                  <span
+                    className={`shrink-0 text-xs font-semibold ${
+                      item.level === 'Yuqori'
+                        ? 'text-amber-700'
+                        : item.level === 'O‘rta'
+                        ? 'text-azure-600'
+                        : 'text-teal-700'
+                    }`}
+                  >
+                    {item.level}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <strong className="text-navy-900">Ta’siri:</strong> {item.impact}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                  <strong className="text-navy-900">Chora:</strong> {item.mitigation}
+                </p>
+                <p className="mt-2 border-t border-slate-100 pt-1.5 text-[11px] text-slate-500">
+                  Mas’ul: {item.owner}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Risk Table */}
+          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-navy-900 text-white">
