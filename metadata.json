@@ -1,0 +1,6 @@
+{
+  "name": "Ota-onalar bilan ishlash samaradorligi",
+  "description": "Ota-onalar bilan ishlash samaradorligi mavzusida o‘zbek tilidagi loyiha ishi, 8 slaydli taqdimot va DOCX/PPTX eksport ilovasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
