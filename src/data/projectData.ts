@@ -566,3 +566,202 @@ export const PROJECT_SECTIONS = [
   { id: 'sec-6', number: '6', label: 'Natijalar va xavflar' },
   { id: 'sec-7', number: '7', label: '1–3 oylik yo‘l xaritasi' },
 ] as const;
+
+// ---------- SIGNATURE SEMINAR & WORKSHOP DATA ----------
+
+export type AccentTone = 'violet' | 'coral' | 'teal' | 'gold';
+
+export interface WhyChangeCard {
+  accent: AccentTone;
+  title: string;
+  description: string;
+}
+
+export const WHY_CHANGE_CARDS: WhyChangeCard[] = [
+  {
+    accent: 'violet',
+    title: 'Axborot tarqoq va kechikmoqda',
+    description:
+      'Ota-onalar ko‘plab guruhlarda muhim xabarlarni yo‘qotib qo‘yadi. Qisqa, haftalik va tartibli dayjest ularning ishonchini darhol oshiradi.',
+  },
+  {
+    accent: 'coral',
+    title: 'Oila ehtiyojlari turlicha',
+    description:
+      'Har bir ota-onaning ish vaqti, raqamli ko‘nikmasi va imkoniyati har xil. Barchaga bir xil majlis o‘tkazish o‘rniga segmentlangan yondashuv zarur.',
+  },
+  {
+    accent: 'teal',
+    title: 'Natijani raqamsiz o‘lchab bo‘lmaydi',
+    description:
+      'Qatnashuv, javob tezligi va qoniqish indeksi aniq KPI jadvalida ko‘rinsa, boshqaruv qarorlari taxminga emas, faktga tayanadi.',
+  },
+];
+
+export const WHY_CHANGE_QUESTION =
+  'Savol: oxirgi chorakda ota-onalar bilan muloqotingizda nima yaxshi ishladi va nima o‘zgardi?';
+
+export interface SixPillarItem {
+  accent: AccentTone;
+  title: string;
+  description: string;
+}
+
+export const SIX_PILLARS: SixPillarItem[] = [
+  {
+    accent: 'violet',
+    title: 'Tezkor xabardorlik',
+    description: 'Muhim yangilik va davomat haqida 2 soat ichida aniq, muloyim xabar beradi.',
+  },
+  {
+    accent: 'coral',
+    title: 'Hurmat va empatiya',
+    description: 'Ayblash o‘rniga ota-onani tinglaydi va hamkorlik ohangida yechim taklif etadi.',
+  },
+  {
+    accent: 'teal',
+    title: 'Raqamli intizom',
+    description: 'Tartibli kanal, haftalik dayjest va oddiy dashboarddan maqsadli foydalanadi.',
+  },
+  {
+    accent: 'violet',
+    title: 'Segmentlangan yondashuv',
+    description: 'Band, faol yoki yordamga muhtoj oilalar uchun mos muloqot shaklini tanlaydi.',
+  },
+  {
+    accent: 'coral',
+    title: 'Ijobiy qayta aloqa',
+    description: 'Har chorakda har bir o‘quvchi haqida kamida bitta yutuqli xabar ulashadi.',
+  },
+  {
+    accent: 'teal',
+    title: 'Doimiy monitoring',
+    description: 'Oylik 3 savolli anonim so‘rovnoma asosida o‘z ishini muntazam yaxshilab boradi.',
+  },
+];
+
+export const TRADITIONAL_VS_MODERN = {
+  traditionalTitle: 'An’anaviy yondashuv',
+  traditionalPoints: [
+    'Faqat muammo chiqqanda bog‘laniladi',
+    'Uzoq, bir tomonlama va tanqidiy majlislar',
+    'Barcha ota-onalarga bir xil xabar va format',
+    'Natija taxminiy baholanadi, KPI yuritilmaydi',
+    'Shaxsiy masalalar umumiy chatda muhokama qilinadi',
+  ],
+  modernTitle: 'Zamonaviy yondashuv',
+  modernPoints: [
+    'Muntazam profilaktik va ijobiy muloqot',
+    '30–40 daqiqalik maqsadli, yechimga qaratilgan uchrashuv',
+    '4 segment bo‘yicha moslashtirilgan gibrid format',
+    'Raqamli dashboard va oylik qoniqish o‘lchovi',
+    'Maxfiylik saqlanadi: individual masala 1:1 kanalda',
+  ],
+};
+
+export interface ActiveMethodCard {
+  accent: AccentTone;
+  title: string;
+  minutes: number;
+  description: string;
+}
+
+export const ACTIVE_METHODS: ActiveMethodCard[] = [
+  {
+    accent: 'violet',
+    title: 'Tezkor dayjest',
+    minutes: 5,
+    description:
+      'Haftalik mavzular, muhim sanalar va sinf yutuqlarini 5 qisqa bandda jamlab yuboring.',
+  },
+  {
+    accent: 'coral',
+    title: 'Fikrla — ulash — kelish',
+    minutes: 7,
+    description:
+      'Ota-onalar avval savolga yakka javob beradi, so‘ng kichik guruhda muhokama qilib taklif aytadi.',
+  },
+  {
+    accent: 'teal',
+    title: 'Muammo xaritasi',
+    minutes: 8,
+    description:
+      'Markaziy masala atrofida sabab, uy sharoitidagi ko‘mak va maktab yordamini bog‘lab chizing.',
+  },
+  {
+    accent: 'violet',
+    title: 'Chiqish chiptasi',
+    minutes: 3,
+    description:
+      'Uchrashuv yakunida har bir ota-ona bitta foydali xulosa va bitta savolini qoldiradi.',
+  },
+];
+
+export const CASE_STUDY_PROMPT =
+  'Sinfingizdagi ota-onalarning yarmi umumiy majlisga kela olmayapti, guruhdagi xabarlarga esa kam javob berishmoqda. Siz qanday 3 qadamli yechim taklif qilasiz?';
+
+export const CASE_STUDY_STEPS = [
+  {
+    accent: 'violet' as AccentTone,
+    step: '1. Sabab',
+    minutes: 5,
+    description: '4–5 kishilik guruhda qatnashuv pastligining asosiy 3 sababini aniqlang.',
+  },
+  {
+    accent: 'coral' as AccentTone,
+    step: '2. Yechim',
+    minutes: 10,
+    description: 'Band ota-onalar uchun tezkor onlayn va qulay oflayn format ishlab chiqing.',
+  },
+  {
+    accent: 'teal' as AccentTone,
+    step: '3. Taqdimot',
+    minutes: 2,
+    description: 'Har bir guruh eng amaliy va tez ishlaydigan bitta g‘oyasini taqdim etadi.',
+  },
+];
+
+export interface ActionPlanColumn {
+  id: string;
+  accent: AccentTone;
+  horizon: string;
+  summary: string;
+  defaultTasks: string[];
+}
+
+export const ACTION_PLAN_COLUMNS: ActionPlanColumn[] = [
+  {
+    id: 'tomorrow',
+    accent: 'violet',
+    horizon: 'Ertaga',
+    summary: 'Tezkor boshlash uchun 3 ta eng sodda qadam.',
+    defaultTasks: [
+      'Sinf uchun yagona rasmiy Telegram-kanal qoidalarini e’lon qiling',
+      'Qisqa 3 savolli kirish so‘rovnoma havolasini yuboring',
+      '2 nafar o‘quvchining ota-onasiga shaxsiy ijobiy xabar yozing',
+    ],
+  },
+  {
+    id: 'week',
+    accent: 'coral',
+    horizon: 'Shu hafta',
+    summary: 'Segmentlash va birinchi haftalik dayjest.',
+    defaultTasks: [
+      'Ota-onalarni 4 ta segmentga (faol, band, ko‘mak, oflayn) ajrating',
+      'Ilk «5 daqiqalik sinf dayjesti»ni juma kuni e’lon qiling',
+      'Band ota-onalar uchun 15 daqiqalik onlayn brifing belgilang',
+    ],
+  },
+  {
+    id: 'month',
+    accent: 'teal',
+    horizon: 'Shu oy',
+    summary: 'Monitoring, tahlil va natijani mustahkamlash.',
+    defaultTasks: [
+      'KPI dashboard jadvalini to‘ldirib, boshlang‘ich holatni qayd eting',
+      'Xavf guruhidagi o‘quvchilar bilan 1:1 reja tuzing',
+      'Oylik anonim so‘rovnoma olib, keyingi oy rejasini yangilang',
+    ],
+  },
+];
+

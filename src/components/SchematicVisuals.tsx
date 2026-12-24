@@ -231,7 +231,7 @@ export function VisualFrame({
   return (
     <figure className={className}>
       <div
-        className={`relative w-full overflow-hidden rounded-xl border border-sky-200/80 bg-white ${aspectClassName}`}
+        className={`relative w-full overflow-hidden rounded-xl border border-[#EFE3D5] bg-white ${aspectClassName}`}
       >
         {renderContent()}
       </div>

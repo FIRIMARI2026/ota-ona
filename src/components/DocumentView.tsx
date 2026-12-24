@@ -33,7 +33,7 @@ export function DocumentView({
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Left Sticky Chapter Index */}
       <aside className="hidden lg:col-span-3 lg:block">
-        <div className="sticky top-24 space-y-6 rounded-xl border border-slate-200 bg-white p-5">
+        <div className="sticky top-24 space-y-6 rounded-xl border border-[#EFE3D5] bg-white p-5">
           <div>
             <p className="text-xs font-semibold text-azure-600">Mundarija</p>
             <nav className="mt-3 space-y-1">
@@ -74,7 +74,7 @@ export function DocumentView({
           <a
             key={sec.id}
             href={`#${sec.id}`}
-            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 whitespace-nowrap hover:border-sky-300 hover:text-navy-900"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[#EFE3D5] bg-white px-3 text-xs font-medium text-slate-700 whitespace-nowrap hover:border-sky-300 hover:text-navy-900"
           >
             <span className="font-mono text-azure-600 tabular-nums">{sec.number}.</span>
             <span>{sec.label}</span>
@@ -83,9 +83,9 @@ export function DocumentView({
       </nav>
 
       {/* Main Long-Form Editorial Document */}
-      <article className="space-y-8 rounded-2xl border border-slate-200 bg-white p-4 sm:space-y-10 sm:p-8 lg:col-span-9 lg:p-10">
+      <article className="space-y-8 rounded-2xl border border-[#EFE3D5] bg-white p-4 sm:space-y-10 sm:p-8 lg:col-span-9 lg:p-10">
         {/* Document Header / Cover Summary */}
-        <header className="border-b border-slate-200 pb-6 sm:pb-8">
+        <header className="border-b border-[#EFE3D5] pb-6 sm:pb-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-semibold text-azure-600">
               Loyiha ishi · {meta.academicYear}
@@ -125,7 +125,7 @@ export function DocumentView({
             mexanizmi va kutilayotgan bosh natijasini yagona tuzilmada jamlaydi.
           </p>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="overflow-hidden rounded-xl border border-[#EFE3D5]">
             <table className="w-full border-collapse text-left text-sm">
               <thead className="hidden sm:table-header-group">
                 <tr className="bg-royal-800 text-white">
@@ -157,7 +157,7 @@ export function DocumentView({
         </section>
 
         {/* 2. Dolzarbligi */}
-        <section id="sec-2" className="scroll-mt-24 space-y-5 border-t border-slate-200 pt-10">
+        <section id="sec-2" className="scroll-mt-24 space-y-5 border-t border-[#EFE3D5] pt-10">
           <h3 className="text-2xl font-bold text-navy-900">
             <span className="mr-2 font-mono text-lg text-azure-600">2.</span>
             Dolzarbligi
@@ -170,7 +170,7 @@ export function DocumentView({
 
           <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
             {RELEVANCE_POINTS.map((pt) => (
-              <div key={pt.code} className="rounded-xl border border-slate-200 bg-sky-50/35 p-5">
+              <div key={pt.code} className="rounded-xl border border-[#EFE3D5] bg-sky-50/35 p-5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-azure-600">{pt.code}</span>
                   <span className="text-xs font-medium text-royal-800">{pt.metric}</span>
@@ -183,7 +183,7 @@ export function DocumentView({
         </section>
 
         {/* 3. Maqsad va vazifalar */}
-        <section id="sec-3" className="scroll-mt-24 space-y-5 border-t border-slate-200 pt-10">
+        <section id="sec-3" className="scroll-mt-24 space-y-5 border-t border-[#EFE3D5] pt-10">
           <h3 className="text-2xl font-bold text-navy-900">
             <span className="mr-2 font-mono text-lg text-azure-600">3.</span>
             Maqsad va vazifalar
@@ -201,7 +201,7 @@ export function DocumentView({
           {/* Mobile Goal Cards */}
           <div className="grid grid-cols-1 gap-3 md:hidden">
             {GOAL_TASKS.map((task) => (
-              <div key={task.number} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div key={task.number} className="rounded-xl border border-[#EFE3D5] bg-white p-4">
                 <p className="font-mono text-xs font-semibold text-azure-600 tabular-nums">
                   {task.number}
                 </p>
@@ -215,7 +215,7 @@ export function DocumentView({
           </div>
 
           {/* Desktop Goal Table */}
-          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
+          <div className="hidden overflow-x-auto rounded-xl border border-[#EFE3D5] md:block">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-royal-800 text-white">
@@ -246,7 +246,7 @@ export function DocumentView({
         </section>
 
         {/* 4. 3 bosqichli amaliy mexanizm */}
-        <section id="sec-4" className="scroll-mt-24 space-y-6 border-t border-slate-200 pt-10">
+        <section id="sec-4" className="scroll-mt-24 space-y-6 border-t border-[#EFE3D5] pt-10">
           <h3 className="text-2xl font-bold text-navy-900">
             <span className="mr-2 font-mono text-lg text-azure-600">4.</span>
             3 bosqichli amaliy mexanizm
@@ -261,7 +261,7 @@ export function DocumentView({
             {MECHANISM_STAGES.map((stage) => (
               <div
                 key={stage.stageNumber}
-                className="rounded-xl border border-slate-200 bg-white p-6"
+                className="rounded-xl border border-[#EFE3D5] bg-white p-6"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="text-lg font-bold text-navy-900">
@@ -292,7 +292,7 @@ export function DocumentView({
         </section>
 
         {/* 5. KPI jadvali */}
-        <section id="sec-5" className="scroll-mt-24 space-y-5 border-t border-slate-200 pt-10">
+        <section id="sec-5" className="scroll-mt-24 space-y-5 border-t border-[#EFE3D5] pt-10">
           <h3 className="text-2xl font-bold text-navy-900">
             <span className="mr-2 font-mono text-lg text-azure-600">5.</span>
             KPI jadvali
@@ -307,7 +307,7 @@ export function DocumentView({
           {/* Mobile KPI Cards */}
           <div className="grid grid-cols-1 gap-3 md:hidden">
             {KPI_ROWS.map((row) => (
-              <div key={row.indicator} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div key={row.indicator} className="rounded-xl border border-[#EFE3D5] bg-white p-4">
                 <p className="text-sm font-semibold leading-snug text-navy-900">{row.indicator}</p>
                 <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-xs">
                   <span className="text-slate-500">
@@ -332,7 +332,7 @@ export function DocumentView({
           </div>
 
           {/* Desktop KPI Table */}
-          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
+          <div className="hidden overflow-x-auto rounded-xl border border-[#EFE3D5] md:block">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-royal-800 text-white">
@@ -367,7 +367,7 @@ export function DocumentView({
         </section>
 
         {/* 6. Natijalar va xavflar */}
-        <section id="sec-6" className="scroll-mt-24 space-y-6 border-t border-slate-200 pt-10">
+        <section id="sec-6" className="scroll-mt-24 space-y-6 border-t border-[#EFE3D5] pt-10">
           <h3 className="text-2xl font-bold text-navy-900">
             <span className="mr-2 font-mono text-lg text-azure-600">6.</span>
             Natijalar va xavflar

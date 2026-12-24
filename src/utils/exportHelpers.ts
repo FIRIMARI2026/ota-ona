@@ -174,7 +174,7 @@ function triggerBlobDownload(blob: Blob, fileName: string): void {
 // ---------- DOCX EXPORTER ----------
 
 const docxThinBorder = { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' };
-const docxBlueBorder = { style: BorderStyle.SINGLE, size: 6, color: '1E3A8A' };
+const docxBlueBorder = { style: BorderStyle.SINGLE, size: 6, color: '241262' };
 const docxTableBorders = {
   top: docxThinBorder,
   bottom: docxThinBorder,
@@ -189,7 +189,7 @@ function makeSectionHeading(num: string, title: string): Paragraph {
     heading: HeadingLevel.HEADING_1,
     spacing: { before: 320, after: 140 },
     border: {
-      bottom: { style: BorderStyle.SINGLE, size: 12, color: '0EA5E9', space: 4 },
+      bottom: { style: BorderStyle.SINGLE, size: 12, color: 'F6C13F', space: 4 },
     },
     children: [
       new TextRun({
@@ -197,14 +197,14 @@ function makeSectionHeading(num: string, title: string): Paragraph {
         font: FONT_DOC,
         bold: true,
         size: 32,
-        color: '0284C7',
+        color: '7C3AED',
       }),
       new TextRun({
         text: title,
         font: FONT_DOC,
         bold: true,
         size: 32,
-        color: '0F2942',
+        color: '241262',
       }),
     ],
   });
@@ -274,7 +274,7 @@ function makeImageBlocks(asset: LoadedAsset | null, visualKey: VisualKey, widthP
 function makeHeaderCell(text: string, widthPct: number): TableCell {
   return new TableCell({
     width: { size: widthPct, type: WidthType.PERCENTAGE },
-    shading: { type: ShadingType.CLEAR, color: 'auto', fill: '1E3A8A' },
+    shading: { type: ShadingType.CLEAR, color: 'auto', fill: '241262' },
     verticalAlign: VerticalAlign.CENTER,
     margins: { top: 100, bottom: 100, left: 120, right: 120 },
     children: [
@@ -334,7 +334,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 20,
-          color: '0284C7',
+          color: '7C3AED',
           characterSpacing: 30,
         }),
       ],
@@ -347,7 +347,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 22,
-          color: '1E3A8A',
+          color: '241262',
           characterSpacing: 40,
         }),
       ],
@@ -355,7 +355,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
     new Paragraph({
       spacing: { after: 180, line: 340 },
       border: {
-        bottom: { style: BorderStyle.SINGLE, size: 18, color: '0EA5E9', space: 10 },
+        bottom: { style: BorderStyle.SINGLE, size: 18, color: 'F6C13F', space: 10 },
       },
       children: [
         new TextRun({
@@ -363,7 +363,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 52,
-          color: '0F2942',
+          color: '241262',
         }),
       ],
     }),
@@ -394,20 +394,20 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
       rows: [
         new TableRow({
           children: [
-            makeBodyCell('Mas’ul ijrochi:', 30, { bold: true, color: '1E3A8A', fill: 'F0F9FF' }),
-            makeBodyCell(meta.author, 70, { fill: 'F0F9FF' }),
+            makeBodyCell('Mas’ul ijrochi:', 30, { bold: true, color: '241262', fill: 'FBF8F4' }),
+            makeBodyCell(meta.author, 70, { fill: 'FBF8F4' }),
           ],
         }),
         new TableRow({
           children: [
-            makeBodyCell('Amalga oshirish muddati:', 30, { bold: true, color: '1E3A8A' }),
+            makeBodyCell('Amalga oshirish muddati:', 30, { bold: true, color: '241262' }),
             makeBodyCell(meta.duration, 70),
           ],
         }),
         new TableRow({
           children: [
-            makeBodyCell('O‘quv yili:', 30, { bold: true, color: '1E3A8A', fill: 'F0F9FF' }),
-            makeBodyCell(meta.academicYear, 70, { fill: 'F0F9FF' }),
+            makeBodyCell('O‘quv yili:', 30, { bold: true, color: '241262', fill: 'FBF8F4' }),
+            makeBodyCell(meta.academicYear, 70, { fill: 'FBF8F4' }),
           ],
         }),
       ],
@@ -435,11 +435,11 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
               children: [
                 makeBodyCell(f.label, 34, {
                   bold: true,
-                  color: '0F2942',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(f.value, 66, {
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
               ],
             })
@@ -474,21 +474,21 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
               children: [
                 makeBodyCell(pt.code, 8, {
                   bold: true,
-                  color: '0284C7',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '7C3AED',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(pt.title, 28, {
                   bold: true,
-                  color: '0F2942',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(pt.description, 44, {
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(pt.metric, 20, {
                   bold: true,
-                  color: '1E3A8A',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
               ],
             })
@@ -515,8 +515,8 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           children: [
             makeBodyCell(`Bosh maqsad: ${MAIN_GOAL}`, 100, {
               bold: true,
-              color: '0F2942',
-              fill: 'E0F2FE',
+              color: '241262',
+              fill: 'F3E9DE',
             }),
           ],
         }),
@@ -543,18 +543,18 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
               children: [
                 makeBodyCell(t.number, 8, {
                   bold: true,
-                  color: '0284C7',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '7C3AED',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(t.title, 28, {
                   bold: true,
-                  color: '0F2942',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
-                makeBodyCell(t.detail, 42, { fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF' }),
+                makeBodyCell(t.detail, 42, { fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF' }),
                 makeBodyCell(t.deliverable, 22, {
-                  color: '1E3A8A',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
               ],
             })
@@ -578,14 +578,14 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
             font: FONT_DOC,
             bold: true,
             size: 25,
-            color: '1E3A8A',
+            color: '241262',
           }),
           new TextRun({
             text: stage.subtitle,
             font: FONT_DOC,
             italics: true,
             size: 23,
-            color: '0284C7',
+            color: '7C3AED',
           }),
         ],
       }),
@@ -594,9 +594,9 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
       new Paragraph({
         spacing: { before: 40, after: 120 },
         children: [
-          new TextRun({ text: 'Vositalar: ', font: FONT_DOC, bold: true, size: 20, color: '0F2942' }),
+          new TextRun({ text: 'Vositalar: ', font: FONT_DOC, bold: true, size: 20, color: '241262' }),
           new TextRun({ text: `${stage.tools}  ·  `, font: FONT_DOC, size: 20, color: '475569' }),
-          new TextRun({ text: 'Davriylik: ', font: FONT_DOC, bold: true, size: 20, color: '0F2942' }),
+          new TextRun({ text: 'Davriylik: ', font: FONT_DOC, bold: true, size: 20, color: '241262' }),
           new TextRun({ text: stage.frequency, font: FONT_DOC, size: 20, color: '475569' }),
         ],
       }),
@@ -632,28 +632,28 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
               children: [
                 makeBodyCell(row.indicator, 29, {
                   bold: true,
-                  color: '0F2942',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(row.baseline, 11, {
                   align: AlignmentType.CENTER,
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(row.target, 11, {
                   bold: true,
-                  color: '0284C7',
+                  color: '7C3AED',
                   align: AlignmentType.CENTER,
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(row.frequency, 11, {
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(row.owner, 16, {
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(row.formula, 22, {
                   color: '475569',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
               ],
             })
@@ -674,7 +674,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 24,
-          color: '1E3A8A',
+          color: '241262',
         }),
       ],
     }),
@@ -687,8 +687,8 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           children: EXPECTED_OUTCOMES.map((o) =>
             makeBodyCell(`${o.value}\n${o.label}`, 25, {
               bold: true,
-              color: '1E3A8A',
-              fill: 'F0F9FF',
+              color: '241262',
+              fill: 'FBF8F4',
               align: AlignmentType.CENTER,
             })
           ),
@@ -712,7 +712,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 24,
-          color: '1E3A8A',
+          color: '241262',
         }),
       ],
     }),
@@ -736,17 +736,17 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
               children: [
                 makeBodyCell(r.risk, 24, {
                   bold: true,
-                  color: '0F2942',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: '241262',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
                 makeBodyCell(r.level, 11, {
                   bold: true,
-                  color: r.level === 'Yuqori' ? 'B45309' : r.level === 'O‘rta' ? '0284C7' : '0F766E',
-                  fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF',
+                  color: r.level === 'Yuqori' ? 'B45309' : r.level === 'O‘rta' ? '7C3AED' : '0F766E',
+                  fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF',
                 }),
-                makeBodyCell(r.impact, 22, { fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF' }),
-                makeBodyCell(r.mitigation, 29, { fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF' }),
-                makeBodyCell(r.owner, 14, { fill: idx % 2 === 1 ? 'F0F9FF' : 'FFFFFF' }),
+                makeBodyCell(r.impact, 22, { fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF' }),
+                makeBodyCell(r.mitigation, 29, { fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF' }),
+                makeBodyCell(r.owner, 14, { fill: idx % 2 === 1 ? 'FBF8F4' : 'FFFFFF' }),
               ],
             })
         ),
@@ -771,7 +771,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
             font: FONT_DOC,
             bold: true,
             size: 25,
-            color: '1E3A8A',
+            color: '241262',
           }),
         ],
       }),
@@ -780,16 +780,16 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
       new Paragraph({
         spacing: { before: 40, after: 100 },
         children: [
-          new TextRun({ text: 'Asosiy natija: ', font: FONT_DOC, bold: true, size: 20, color: '0F2942' }),
+          new TextRun({ text: 'Asosiy natija: ', font: FONT_DOC, bold: true, size: 20, color: '241262' }),
           new TextRun({ text: phase.deliverable, font: FONT_DOC, size: 20, color: '334155' }),
         ],
       }),
       new Paragraph({
         spacing: { after: 120 },
-        shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'E0F2FE' },
+        shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F3E9DE' },
         children: [
-          new TextRun({ text: 'Nazorat nuqtasi — ', font: FONT_DOC, bold: true, size: 20, color: '0284C7' }),
-          new TextRun({ text: phase.checkpoint, font: FONT_DOC, size: 20, color: '0F2942' }),
+          new TextRun({ text: 'Nazorat nuqtasi — ', font: FONT_DOC, bold: true, size: 20, color: '7C3AED' }),
+          new TextRun({ text: phase.checkpoint, font: FONT_DOC, size: 20, color: '241262' }),
         ],
       }),
     ]),
@@ -802,7 +802,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
           font: FONT_DOC,
           bold: true,
           size: 24,
-          color: '0F2942',
+          color: '241262',
         }),
       ],
     }),
@@ -859,7 +859,7 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
                     children: [PageNumber.CURRENT],
                     font: FONT_DOC,
                     size: 17,
-                    color: '0284C7',
+                    color: '7C3AED',
                   }),
                   new TextRun({
                     text: ' / ',
@@ -898,15 +898,16 @@ export async function exportProjectToDocx(meta: ProjectMeta): Promise<void> {
 
 // ---------- PPTX EXPORTER (8 SLIDES, 16:9) ----------
 
-const NAVY = '0F2942';
-const ROYAL = '1E3A8A';
-const AZURE = '0284C7';
-const SKY = '0EA5E9';
-const ICE = 'E0F2FE';
-const ICE_SOFT = 'F0F9FF';
-const SLATE = '334155';
-const MUTED = '64748B';
-const BORDER = 'CBD5E1';
+const NAVY = '241262';
+const ROYAL = '7C3AED';
+const AZURE = '0DB8A0';
+const SKY = 'F6C13F';
+const CORAL = 'F45B69';
+const ICE = 'F3E9DE';
+const ICE_SOFT = 'FBF8F4';
+const SLATE = '463C6B';
+const MUTED = '6B5F8F';
+const BORDER = 'E5D9CA';
 const WHITE = 'FFFFFF';
 
 function addSlideChrome(
@@ -916,16 +917,26 @@ function addSlideChrome(
   slideCode: string,
   meta: ProjectMeta
 ) {
-  slide.background = { color: 'F8FBFE' };
+  slide.background = { color: 'FBF5EE' };
 
-  // Subtle top accent bar
+  // Subtle decorative gold corner circle
+  slide.addShape('ellipse', {
+    x: 9.05,
+    y: -0.45,
+    w: 1.35,
+    h: 1.35,
+    fill: { color: SKY },
+    line: { color: SKY, width: 0 },
+  });
+
+  // Top thin accent bar
   slide.addShape('rect', {
     x: 0,
     y: 0,
     w: 10,
     h: 0.08,
-    fill: { color: AZURE },
-    line: { color: AZURE, width: 0 },
+    fill: { color: ROYAL },
+    line: { color: ROYAL, width: 0 },
   });
 
   slide.addText(kicker, {
@@ -936,7 +947,7 @@ function addSlideChrome(
     fontFace: FONT_DOC,
     fontSize: 10,
     bold: true,
-    color: AZURE,
+    color: ROYAL,
   });
 
   slide.addText(title, {
@@ -951,14 +962,14 @@ function addSlideChrome(
   });
 
   slide.addText(slideCode, {
-    x: 8.65,
+    x: 8.55,
     y: 0.34,
-    w: 0.8,
+    w: 0.9,
     h: 0.3,
     fontFace: FONT_DOC,
     fontSize: 10,
     bold: true,
-    color: MUTED,
+    color: NAVY,
     align: 'right',
   });
 
@@ -967,7 +978,7 @@ function addSlideChrome(
     y: 1.03,
     w: 8.9,
     h: 0,
-    line: { color: 'CBD5E1', width: 0.75 },
+    line: { color: BORDER, width: 0.75 },
   });
 
   // Footer
@@ -993,31 +1004,57 @@ export async function exportPresentationToPptx(meta: ProjectMeta): Promise<void>
   pptx.title = meta.title;
   pptx.company = meta.organization;
 
-  // SLIDE 1: Cover
+  // SLIDE 1: Cover (Deep Indigo with signature overlapping geometric circles!)
   const s1 = pptx.addSlide();
   s1.background = { color: NAVY };
+  s1.addShape('ellipse', {
+    x: 6.9,
+    y: -1.1,
+    w: 3.9,
+    h: 3.9,
+    fill: { color: ROYAL },
+    line: { color: ROYAL, width: 0 },
+  });
+  s1.addShape('ellipse', {
+    x: -0.65,
+    y: 4.15,
+    w: 2.2,
+    h: 2.2,
+    fill: { color: AZURE },
+    line: { color: AZURE, width: 0 },
+  });
+  s1.addShape('ellipse', {
+    x: 7.55,
+    y: 3.85,
+    w: 2.9,
+    h: 2.9,
+    fill: { color: CORAL },
+    line: { color: CORAL, width: 0 },
+  });
   s1.addShape('rect', {
-    x: 0,
-    y: 0,
-    w: 10,
-    h: 0.1,
+    x: 0.6,
+    y: 0.74,
+    w: 2.85,
+    h: 0.34,
     fill: { color: SKY },
     line: { color: SKY, width: 0 },
+    rectRadius: 0.14,
   });
-  s1.addText('LOYIHA TAQDIMOTI  ·  8 SLAYD', {
+  s1.addText('LOYIHA TAQDIMOTI · 8 SLAYD', {
     x: 0.6,
-    y: 0.78,
-    w: 4.5,
-    h: 0.3,
+    y: 0.77,
+    w: 2.85,
+    h: 0.28,
     fontFace: FONT_DOC,
-    fontSize: 10.5,
+    fontSize: 9.5,
     bold: true,
-    color: '7DD3FC',
+    color: NAVY,
+    align: 'center',
   });
   s1.addText(meta.title, {
     x: 0.6,
-    y: 1.2,
-    w: 4.6,
+    y: 1.25,
+    w: 4.55,
     h: 1.45,
     fontFace: FONT_DOC,
     fontSize: 28,
@@ -1027,12 +1064,12 @@ export async function exportPresentationToPptx(meta: ProjectMeta): Promise<void>
   });
   s1.addText(meta.subtitle, {
     x: 0.6,
-    y: 2.75,
+    y: 2.78,
     w: 4.45,
     h: 1.15,
     fontFace: FONT_DOC,
-    fontSize: 12,
-    color: 'E0F2FE',
+    fontSize: 11.5,
+    color: 'E3DCFA',
     valign: 'top',
   });
   s1.addShape('line', {
@@ -1040,7 +1077,7 @@ export async function exportPresentationToPptx(meta: ProjectMeta): Promise<void>
     y: 4.2,
     w: 4.2,
     h: 0,
-    line: { color: '38BDF8', width: 1 },
+    line: { color: SKY, width: 1.2 },
   });
   s1.addText(`${meta.organization}\n${meta.author}  ·  ${meta.academicYear}`, {
     x: 0.6,
@@ -1049,7 +1086,7 @@ export async function exportPresentationToPptx(meta: ProjectMeta): Promise<void>
     h: 0.65,
     fontFace: FONT_DOC,
     fontSize: 10,
-    color: 'BAE6FD',
+    color: 'E3DCFA',
   });
   if (assets.cover) {
     s1.addImage({

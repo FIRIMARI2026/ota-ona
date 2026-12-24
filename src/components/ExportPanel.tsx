@@ -129,31 +129,38 @@ export function ExportPanel({
 
         {/* Download Cards */}
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <div className="flex flex-1 flex-col justify-between rounded-2xl border border-sky-200 bg-gradient-to-br from-[#0F2942] to-[#1E3A8A] p-6 text-white">
-            <div>
-              <p className="text-xs font-medium text-sky-300">PowerPoint taqdimot · 16:9</p>
-              <h3 className="mt-2 text-xl font-bold">8 slaydli taqdimot (PPTX)</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sky-100/90">
-                Titul slayd va 7 ta tarkibiy bo‘lim, har bir slaydda ko‘k/moviy rangli matnsiz
-                illyustratsiya yoki sxema, KPI va xavflar jadvali hamda ma’ruzachi izohlari bilan.
+          <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl bg-[#241262] p-6 text-white">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#7C3AED]/80"
+            />
+            <div className="relative">
+              <p className="text-xs font-bold text-[#F6C13F]">PowerPoint taqdimot · 16:9</p>
+              <h3 className="mt-2 text-xl font-extrabold">8 slaydli taqdimot (PPTX)</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#E3DCFA]">
+                Titul slayd va 7 ta tarkibiy bo‘lim, noyob binafsha–marjon–zumrad dizayn, rasmlar,
+                KPI va xavflar jadvali hamda ma’ruzachi izohlari bilan.
               </p>
             </div>
             <button
               type="button"
               onClick={onExportPptx}
               disabled={exportingPptx}
-              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 text-sm font-semibold text-navy-950 transition-colors hover:bg-sky-300 disabled:opacity-60 whitespace-nowrap cursor-pointer"
+              className="relative mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#F6C13F] px-5 text-sm font-extrabold text-[#241262] transition-colors hover:bg-[#fcd268] disabled:opacity-60 whitespace-nowrap cursor-pointer"
             >
               <FileSpreadsheet className="h-4 w-4" />
               {exportingPptx ? 'PPTX tayyorlanmoqda…' : 'PPTX faylini yuklab olish'}
             </button>
           </div>
 
-          <div className="flex flex-1 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-1 flex-col justify-between rounded-2xl border border-[#EFE3D5] bg-white p-6 shadow-sm">
             <div>
-              <p className="text-xs font-semibold text-azure-600">Microsoft Word hujjat · A4</p>
-              <h3 className="mt-2 text-xl font-bold text-navy-900">To‘liq loyiha ishi (DOCX)</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <div className="h-2 w-12 rounded-full bg-[#0DB8A0]" />
+              <p className="mt-3 text-xs font-bold text-[#0F9E8B]">Microsoft Word hujjat · A4</p>
+              <h3 className="mt-1.5 text-xl font-extrabold text-[#241262]">
+                To‘liq loyiha ishi (DOCX)
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#463C6B]">
                 Muqova sahifasi, barcha 7 bo‘lim, 8 ta ichki rasm va sxema, tahrirlashga qulay
                 jadvallar, sahifa raqamlari va xulosa qismi bilan tayyor hujjat.
               </p>
@@ -162,7 +169,7 @@ export function ExportPanel({
               type="button"
               onClick={onExportDocx}
               disabled={exportingDocx}
-              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-royal-800 px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-900 disabled:opacity-60 whitespace-nowrap cursor-pointer"
+              className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0DB8A0] px-5 text-sm font-bold text-white transition-colors hover:bg-[#099783] disabled:opacity-60 whitespace-nowrap cursor-pointer"
             >
               <FileDown className="h-4 w-4" />
               {exportingDocx ? 'DOCX tayyorlanmoqda…' : 'DOCX faylini yuklab olish'}
